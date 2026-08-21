@@ -1,6 +1,6 @@
-Terraform + AWS CLI Setup Notes (Ubuntu 24.04 WSL)
+# Terraform + AWS CLI Setup Notes (Ubuntu 24.04 WSL)
 
-**1. Install Terraform**
+## **1. Install Terraform**
 
 sudo apt update
 sudo apt install -y gnupg software-properties-common curl wget
@@ -19,23 +19,23 @@ sudo tee /etc/apt/sources.list.d/hashicorp.list
 **Verify installation**
 terraform version
 
-2. Configure AWS CLI Profile
+## **2. Configure AWS CLI Profile**
 aws configure --profile dev
 
-View profiles
+**View profiles**
 aws configure list-profiles
 
-Test credentials
+**Test credentials**
 aws sts get-caller-identity --profile dev
 
-Set profile for current session
+**Set profile for current session**
 export AWS_PROFILE=dev
 
-Make profile permanent
+**Make profile permanent**
 echo 'export AWS_PROFILE=dev' >> ~/.bashrc
 source ~/.bashrc
 
-3. Create a Terraform Test Project
+## 3. Create a Terraform Test Project
 mkdir terraform-test
 cd terraform-test
 
@@ -65,7 +65,7 @@ resource "aws_s3_bucket" "test_bucket" {
   }
 }
 
-4. Terraform Workflow
+## 4. Terraform Workflow
 
 terraform init
 terraform validate
